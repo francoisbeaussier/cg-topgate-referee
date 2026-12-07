@@ -88,7 +88,7 @@ public final class Track {
     public static Track generate(Rng r, int league, double margin, double spacing) {
         for (int attempt = 0; attempt < 200; attempt++) {
             Track t = build(r, league, margin, spacing, true);
-            if (t != null) return t;
+            if (t != null && (league < 6 || t.size() <= 11)) return t;
         }
         return build(r, league, margin, spacing, false);
     }

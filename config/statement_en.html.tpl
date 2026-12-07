@@ -77,13 +77,14 @@
       <!-- END -->
         A gate crossed between two turns counts. Your first target is gate <const>1</const>; a lap is gates
         <const>1</const>, <const>2</const>, &hellip;, then gate <const>0</const>, the start and finish line.</p>
-      <p><strong>Start:</strong> the drones sit on the floor at least <const>800</const> in front of gate
-        <const>0</const> and clear of every ring, facing gate <const>1</const>, all at the same distance from it,
-        <const>450</const> apart (less when space is short). Gate
+      <p><strong>Start:</strong> the drones sit on the floor in front of gate <const>0</const> (usually at least
+        <const>800</const>, less on some tracks) and clear of every ring, facing gate <const>1</const>, all at the
+        same distance from it, up to <const>450</const> apart (closer when space is short). Gate
         <const>1</const> is at most <const>4000</const> away horizontally from gate <const>0</const>.</p>
       <!-- BEGIN level2 level3 level4 -->
       <p>Tracks can contain a <strong>ladder</strong> (two rings stacked on top of each other, flown in opposite
-        directions) or a <strong>hairpin</strong> (two rings side by side, flown in opposite directions).</p>
+        directions) or a <strong>hairpin</strong> (two rings side by side, flown in opposite directions). More
+        complex figures appear in higher leagues, and more often.</p>
       <!-- END -->
       <!-- BEGIN level4 -->
       <p><strong>Pylons</strong> are columns from the floor to the ceiling: <const>0</const> to <const>4</const> of
@@ -93,18 +94,18 @@
 
       <h3 style="font-size: 16px; font-weight: 700; padding-top: 20px; color: #838891; padding-bottom: 15px;">Your drone</h3>
       <p>Your drone is a sphere of radius <const>200</const>. Each turn you set
-        <action>THROTTLE</action> (<const>0</const> to <const>100</const>), <action>YAW</action>,
-        <action>PITCH</action> and <action>ROLL</action> (<const>-100</const> to <const>100</const>). The motors
+        <var>throttle</var> (<const>0</const> to <const>100</const>), <var>yaw</var>,
+        <var>pitch</var> and <var>roll</var> (<const>-100</const> to <const>100</const>). The motors
         push along the drone's <em>up</em> axis and gravity pulls it down; the drone keeps its speed from turn to
         turn. Tilt and add throttle to fly forward.
         <!-- BEGIN level1 -->
-        <action>THROTTLE</action> <const>40</const> hovers.</p>
+        <var>throttle</var> <const>40</const> hovers.</p>
         <!-- END -->
         <!-- BEGIN level2 level3 -->
-        <action>THROTTLE</action> <const>40</const> hovers (more once crashes have damaged your drone).</p>
+        <var>throttle</var> <const>40</const> hovers (more once crashes have damaged your drone).</p>
         <!-- END -->
         <!-- BEGIN level4 -->
-        In this league, racing drones are twice as powerful: <action>THROTTLE</action> <const>20</const> hovers (more
+        In this league, racing drones are twice as powerful: <var>throttle</var> <const>20</const> hovers (more
         once crashes have damaged your drone).</p>
         <!-- END -->
 
@@ -125,19 +126,19 @@
 
       <h3 style="font-size: 16px; font-weight: 700; padding-top: 20px; color: #838891; padding-bottom: 15px;">The radio</h3>
       <p>The sticks follow the usual Mode 2 radio layout: the left stick is
-        <action>THROTTLE</action> (up and down) and <action>YAW</action> (left and right), the right stick is
-        <action>PITCH</action> (up and down) and <action>ROLL</action> (left and right).</p>
+        <var>throttle</var> (up and down) and <var>yaw</var> (left and right), the right stick is
+        <var>pitch</var> (up and down) and <var>roll</var> (left and right).</p>
       <p style="text-align: center;"><img src="https://cdn-games.codingame.com/community/765200-1794650409220/1ef187a68896bfb50a126f43737001526793b91b3fadcc5b693c1aa5c98da687.png" alt="mode2" style="max-width: 100%;" /></p>
       <p style="text-align: center;"><img src="https://cdn-games.codingame.com/community/765200-1794650409220/94f3c0e0678bc394d6cf77d57b0a539824615fb98cc767b6a534319dd8ecfdf1.gif" alt="sticks" style="max-width: 100%;" /><br>
-        <em>What each stick does, in ANGLE mode.</em></p>
+        <em>What each stick does, in <action>ANGLE</action> mode.</em></p>
       <ul>
-        <li><action>ANGLE</action> mode (the default, self-levelling): <action>PITCH</action> and
-          <action>ROLL</action> set how far the drone leans, up to <const>60°</const> each (positive pitch leans
-          forward, positive roll leans right). <action>YAW</action> turns it, up to <const>15°</const> per turn
+        <li><action>ANGLE</action> mode (the default, self-levelling): <var>pitch</var> and
+          <var>roll</var> set how far the drone leans, up to <const>60°</const> each (positive pitch leans
+          forward, positive roll leans right). <var>yaw</var> turns it, up to <const>15°</const> per turn
           (positive turns right). Centred sticks bring the drone back level.</li>
         <li><action>ACRO</action> mode (the racing mode): the sticks set rotation speeds around the drone's own
-          axes: <action>PITCH</action> tips the nose down (positive) or up and <action>ROLL</action> rolls right
-          (positive) or left, up to <const>30°</const> per turn each; <action>YAW</action> spins right (positive) or
+          axes: <var>pitch</var> tips the nose down (positive) or up and <var>roll</var> rolls right
+          (positive) or left, up to <const>30°</const> per turn each; <var>yaw</var> spins right (positive) or
           left, up to <const>15°</const> per turn (yaw is a drone's slowest axis).
           Centred sticks slow the rotation to a stop. There is no tilt limit: you can lean further, or flip.</li>
       </ul>
@@ -149,12 +150,7 @@
         lean further and turn faster, but your bot has to do the levelling itself.</p>
       <!-- END -->
 
-      <!-- BEGIN level1 -->
-      <h3 style="font-size: 16px; font-weight: 700; padding-top: 20px; color: #838891; padding-bottom: 15px;">Other drones</h3>
-      <!-- END -->
-      <!-- BEGIN level2 level3 level4 -->
       <h3 style="font-size: 16px; font-weight: 700; padding-top: 20px; color: #838891; padding-bottom: 15px;">Collisions</h3>
-      <!-- END -->
       <!-- BEGIN level1 -->
       <p><strong>Collisions:</strong> drones bounce off each other. For the first <const>30</const> turns, every
         drone is a ghost and flies through the others.</p>
@@ -290,7 +286,7 @@
       <div class="text">
         <span class="statement-lineno">First line:</span> an integer <var>remainingTime</var>: the milliseconds left
         in your time bank for the rest of the race, at the start of this turn.<br>
-        <span class="statement-lineno">Next <var>playerCount</var> lines:</span> <const>25</const> space-separated values,
+        <span class="statement-lineno">Next <var>playerCount</var> lines:</span> <const>26</const> space-separated values,
         one line per drone in id order:
         <ul>
           <li><var>x</var> <var>y</var> <var>z</var>: floats, the position.</li>
@@ -303,6 +299,7 @@
           <li><var>boostTimer</var>: integer, turns until the next boost comes back.</li>
           <li><var>battery</var>: integer, the battery level.</li>
           <li><var>cutout</var>: integer, turns left in a CRASH.</li>
+          <li><var>damage</var>: integer, CRASH turns taken since the start (see Damage).</li>
           <li><var>state</var>: integer, <const>0</const> destroyed, <const>1</const> flying, <const>2</const> finished.</li>
           <li><var>shield</var>: integer, turns left with a SHIELD.</li>
           <li><var>ghost</var>: integer, turns left as a GHOST.</li>
@@ -312,7 +309,7 @@
             carries over to the next turn.</li>
         </ul>
         <!-- BEGIN level1 -->
-        <var>boosts</var>, <var>boostTimer</var>, <var>cutout</var>, <var>shield</var> and <var>item</var> are always
+        <var>boosts</var>, <var>boostTimer</var>, <var>cutout</var>, <var>damage</var>, <var>shield</var> and <var>item</var> are always
         <const>0</const> in this league; <var>ghost</var> counts down from <const>30</const> at the start.<br>
         <!-- END -->
         <!-- BEGIN level2 -->
@@ -329,7 +326,7 @@
       <div class="title">Output for one game turn</div>
       <div class="text">
         <span class="statement-lineno">A single line:</span> optionally the flight mode word first (see below), then
-        <action>THROTTLE</action> <action>YAW</action> <action>PITCH</action> <action>ROLL</action>, <const>4</const>
+        <var>throttle</var> <var>yaw</var> <var>pitch</var> <var>roll</var>, <const>4</const>
         space-separated integers (values out of range are clamped), then optionally
         <!-- BEGIN level1 -->
         <action>CAM</action> <var>angle</var> (see Replays),
@@ -365,7 +362,7 @@
         <const>3</const> &le; <var>gateCount</var> &le; <const>10</const><br>
         <!-- END -->
         <!-- BEGIN level4 -->
-        <const>8</const> &le; <var>gateCount</var> &le; <const>12</const><br>
+        <const>8</const> &le; <var>gateCount</var> &le; <const>11</const><br>
         <!-- END -->
         <!-- BEGIN level3 level4 -->
         <const>0</const> &le; <var>cellCount</var> &le; <const>3</const><br>
@@ -391,24 +388,24 @@
         <!-- BEGIN level2 level3 level4 -->
         <li>If it is in a CRASH and <var>z</var> &le; <const>500</const> (bottom within <const>300</const> of the
           floor), the CRASH ends.</li>
-        <li>If its motors are stopped (CRASH or empty battery): <var>w</var> = <const>0</const>, THROTTLE counts as
+        <li>If its motors are stopped (CRASH or empty battery): <var>w</var> = <const>0</const>, <var>throttle</var> counts as
           <const>0</const>, <var>cutout</var> counts down by <const>1</const>, and it skips to the thrust step.</li>
         <!-- END -->
         <!-- BEGIN level1 -->
-        <li>If its motors are stopped (empty battery): <var>w</var> = <const>0</const>, THROTTLE counts as
+        <li>If its motors are stopped (empty battery): <var>w</var> = <const>0</const>, <var>throttle</var> counts as
           <const>0</const>, and it skips to the thrust step.</li>
         <!-- END -->
-        <li>ANGLE rotation: heading = the direction of <var>f</var> seen from above (if <var>f</var> is vertical:
+        <li><action>ANGLE</action> rotation: heading = the direction of <var>f</var> seen from above (if <var>f</var> is vertical:
           of <var>u</var> when the nose points down, of &minus;<var>u</var> when it points up), turned right by
-          YAW&middot;<const>15°</const>/<const>100</const>. Target: level, facing the heading; pitch the nose down
-          by PITCH&middot;<const>60°</const>/<const>100</const>; then tilt <var>u</var> to the right by
-          ROLL&middot;<const>60°</const>/<const>100</const> (forward unchanged), so full pitch and roll together lean
+          <var>yaw</var>&middot;<const>15°</const>/<const>100</const>. Target: level, facing the heading; pitch the nose down
+          by <var>pitch</var>&middot;<const>60°</const>/<const>100</const>; then tilt <var>u</var> to the right by
+          <var>roll</var>&middot;<const>60°</const>/<const>100</const> (forward unchanged), so full pitch and roll together lean
           about <const>75°</const>. Let <var>a</var> be the angle of the shortest rotation to the target. Wanted
           rotation: that rotation, scaled to the angle min(<var>a</var>, <const>20°</const>, &radic;(2 &times;
           <const>12°</const> &times; <var>a</var>)) (in radians). <var>w</var> moves towards the wanted rotation by
           at most <const>12°</const>, and the drone rotates by the vector <var>w</var>.</li>
-        <li>ACRO rotation: <var>W</var> = (<const>30°</const> &times; (&minus;PITCH&middot;right +
-          ROLL&middot;forward) &minus; <const>15°</const> &times; YAW&middot;up) / <const>100</const>; <var>w</var> += <const>0.2</const>
+        <li><action>ACRO</action> rotation: <var>W</var> = (<const>30°</const> &times; (&minus;<var>pitch</var>&middot;right +
+          <var>roll</var>&middot;forward) &minus; <const>15°</const> &times; <var>yaw</var>&middot;up) / <const>100</const>; <var>w</var> += <const>0.2</const>
           &times; (<var>W</var> &minus; <var>w</var>); the drone rotates by the vector <var>w</var>.</li>
         <!-- BEGIN level3 level4 -->
         <li><action>USE</action>: the held item starts.</li>
@@ -417,17 +414,17 @@
         <li><action>BOOST</action>: <var>v</var> += <const>300</const>&middot;<var>u</var>.</li>
         <!-- END -->
         <!-- BEGIN level1 -->
-        <li>Thrust: <var>v</var> += <var>u</var>&middot;<const>50</const>&middot;THROTTLE/<const>100</const>
+        <li>Thrust: <var>v</var> += <var>u</var>&middot;<const>50</const>&middot;<var>throttle</var>/<const>100</const>
           &minus; (<const>0</const>, <const>0</const>, <const>20</const>). Gravity always applies.</li>
         <!-- END -->
         <!-- BEGIN level2 level3 -->
         <li>Thrust: <var>v</var> += <var>u</var>&middot;(<const>50</const> &minus; min(<const>20</const>,
-          <var>damage</var>))&middot;THROTTLE/<const>100</const> &minus; (<const>0</const>, <const>0</const>,
+          <var>damage</var>))&middot;<var>throttle</var>/<const>100</const> &minus; (<const>0</const>, <const>0</const>,
           <const>20</const>). Gravity always applies.</li>
         <!-- END -->
         <!-- BEGIN level4 -->
         <li>Thrust: <var>v</var> += <var>u</var>&middot;<const>2</const>&middot;(<const>50</const> &minus;
-          min(<const>20</const>, <var>damage</var>))&middot;THROTTLE/<const>100</const> &minus; (<const>0</const>,
+          min(<const>20</const>, <var>damage</var>))&middot;<var>throttle</var>/<const>100</const> &minus; (<const>0</const>,
           <const>0</const>, <const>20</const>). Gravity always applies.</li>
         <!-- END -->
         <!-- BEGIN level1 -->
@@ -476,8 +473,7 @@
         <li>CRASH: an impact at speed <var>s</var> stops the motors for min(<const>10</const>,
           floor(<var>s</var> / <const>50</const>)) turns: <var>damage</var> += max(<const>0</const>, k &minus;
           <var>cutout</var>), then <var>cutout</var> = max(<var>cutout</var>, k), with k that number of turns.
-          <var>damage</var> starts at <const>0</const> and is not in the input: track it from the jumps of
-          <var>cutout</var>.
+          <var>damage</var> starts at <const>0</const>.
           <!-- BEGIN level3 level4 -->
           A drone with a SHIELD does not CRASH, and neither does a drone it hits.
           <!-- END -->

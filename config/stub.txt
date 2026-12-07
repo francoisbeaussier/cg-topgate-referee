@@ -6,7 +6,7 @@ read pylonCount:int
 loop pylonCount read pylonX:int pylonY:int pylonRadius:int
 gameloop
 read remainingTime:int
-loop playerCount read x:float y:float z:float vx:float vy:float vz:float fx:float fy:float fz:float ux:float uy:float uz:float nextGate:int lap:int boosts:int boostTimer:int battery:int cutout:int state:int shield:int ghost:int item:int wx:float wy:float wz:float
+loop playerCount read x:float y:float z:float vx:float vy:float vz:float fx:float fy:float fz:float ux:float uy:float uz:float nextGate:int lap:int boosts:int boostTimer:int battery:int cutout:int damage:int state:int shield:int ghost:int item:int wx:float wy:float wz:float
 loop cellCount read respawnTimer:int
 write ANGLE 70 0 30 0
 
@@ -36,6 +36,7 @@ boosts: boosts available
 boostTimer: turns until the next boost is recharged
 battery: turns left before the battery is empty
 cutout: turns left with the motors cut
+damage: CRASH turns taken since the start, each lowers your maximum thrust (counted up to 20)
 state: 0 destroyed, 1 flying, 2 finished
 shield: turns left with a shield
 ghost: turns left as a ghost

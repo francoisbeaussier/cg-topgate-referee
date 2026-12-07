@@ -8,7 +8,7 @@ public final class Game {
     public final Rules rules;
     public final Track track;
     public final Drone[] drones;
-    public int turn;
+    public int turn, capTurns;
     public Vec3[] cellPos = new Vec3[0];
     public int[] cellType = new int[0], cellTimer = new int[0];
     public double[][] pylons = new double[0][];
@@ -385,6 +385,7 @@ public final class Game {
             else wall(drones[a], type, t);
         }
         if (t < 1) {
+            capTurns++;
             double rest = 1 - t;
             for (Drone d : drones) {
                 if (!d.active()) continue;
@@ -462,6 +463,10 @@ public final class Game {
     private void ring(Drone d, int k, double at) {
         Vec3 cp = ringPoint(d.p, track.c[k], track.n[k], rules.gateR());
         Vec3 m = d.p.sub(cp).norm();
+        if (d.p.z() <= Rules.RADIUS + 1e-6 && m.z() < 0) {
+            Vec3 mh = new Vec3(m.x(), m.y(), 0);
+            if (mh.len() > 1e-9) m = mh.norm();
+        }
         double s = -d.v.dot(m);
         d.contacts[2]++;
         d.contacts[3] += s;
@@ -616,9 +621,9 @@ public final class Game {
     public List<String> turnLines() {
         List<String> out = new ArrayList<>();
         for (Drone d : drones) {
-            out.add(String.format(Locale.ROOT, "%.2f %.2f %.2f %.2f %.2f %.2f %.6f %.6f %.6f %.6f %.6f %.6f %d %d %d %d %d %d %d %d %d %d %.6f %.6f %.6f",
+            out.add(String.format(Locale.ROOT, "%.2f %.2f %.2f %.2f %.2f %.2f %.6f %.6f %.6f %.6f %.6f %.6f %d %d %d %d %d %d %d %d %d %d %d %.6f %.6f %.6f",
                     d.p.x(), d.p.y(), d.p.z(), d.v.x(), d.v.y(), d.v.z(), d.f.x(), d.f.y(), d.f.z(), d.u.x(), d.u.y(), d.u.z(),
-                    d.nextGate, d.lap, d.boosts, d.boostTimer, d.battery, d.cutout, d.state, d.shield, d.ghost, d.item,
+                    d.nextGate, d.lap, d.boosts, d.boostTimer, d.battery, d.cutout, d.crashTurns, d.state, d.shield, d.ghost, d.item,
                     d.w.x(), d.w.y(), d.w.z()));
         }
         for (int t : cellTimer) out.add(String.valueOf(t));
