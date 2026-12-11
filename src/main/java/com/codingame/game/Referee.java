@@ -69,6 +69,7 @@ public class Referee extends AbstractReferee {
         p.setScore(-1000 + game.turn);
         d.state = Drone.DESTROYED;
         d.out = true;
+        d.v = topgate.sim.Vec3.ZERO;
         d.endTurn = game.turn;
         d.endDist = game.distNext(d);
         gameManager.addToGameSummary(why);

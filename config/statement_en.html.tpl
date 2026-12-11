@@ -77,9 +77,9 @@
       <!-- END -->
         A gate crossed between two turns counts. Your first target is gate <const>1</const>; a lap is gates
         <const>1</const>, <const>2</const>, &hellip;, then gate <const>0</const>, the start and finish line.</p>
-      <p><strong>Start:</strong> the drones sit on the floor in front of gate <const>0</const> (usually at least
-        <const>800</const>, less on some tracks) and clear of every ring, facing gate <const>1</const>, all at the
-        same distance from it, up to <const>450</const> apart (closer when space is short). Gate
+      <p><strong>Start:</strong> the drones sit on the floor, almost always in front of gate <const>0</const> and
+        clear of every ring, facing gate <const>1</const>, all at the same distance from it, up to
+        <const>450</const> apart (closer when space is short, and on very rare tracks all on one spot). Gate
         <const>1</const> is at most <const>4000</const> away horizontally from gate <const>0</const>.</p>
       <!-- BEGIN level2 level3 level4 -->
       <p>Tracks can contain a <strong>ladder</strong> (two rings stacked on top of each other, flown in opposite
@@ -432,7 +432,7 @@
           drones are handled in time order. On a wall or the ceiling, the speed towards it is reversed and halved.
           Two drones collide only while they get closer and neither is a ghost; each drone's speed along the line
           between their centres changes by <const>0.9</const> &times; their closing speed (equal masses, the
-          bounce keeps <const>80%</const> of the closing speed). A destroyed or finished drone stops.</li>
+          bounce keeps <const>80%</const> of the closing speed). A destroyed or finished drone stops and no longer collides with anything.</li>
         <!-- END -->
         <!-- BEGIN level2 level3 -->
         <li>All drones move together by <var>v</var> in straight lines. Collisions with walls, the ceiling, the floor and other
@@ -440,7 +440,7 @@
           part of the speed is reversed and halved. Two drones collide only while they get closer and neither is a
           ghost; the impact speed is their closing speed along the line between their centres, and each drone's speed
           along that line changes by <const>0.9</const> &times; the impact speed (equal masses, the bounce keeps
-          <const>80%</const> of the closing speed). A destroyed or finished drone stops.</li>
+          <const>80%</const> of the closing speed). A destroyed or finished drone stops and no longer collides with anything.</li>
         <!-- END -->
         <!-- BEGIN level4 -->
         <li>All drones move together by <var>v</var> in straight lines. Collisions with walls, the ceiling, the floor, other
@@ -451,7 +451,7 @@
           the bounce keeps <const>80%</const> of the closing speed). A drone hits a pylon when its centre comes
           within <const>200</const> + <var>radius</var> of the pylon's axis (horizontally) while getting closer; the
           impact speed is its speed towards the axis, and that part of the speed is reversed and halved. A
-          destroyed or finished drone stops.</li>
+          destroyed or finished drone stops and no longer collides with anything.</li>
         <!-- END -->
         <li>Rings are one-way: a drone in front of a ring (<var>n</var>&middot;(<var>p</var> &minus; <var>c</var>)
           &ge; <const>200</const>) moving backwards hits its inside when <var>n</var>&middot;(<var>p</var> &minus;
@@ -468,7 +468,8 @@
           then the search starts again. A drone involved in more than <const>20</const> events in one turn stops
           (its speed becomes <const>0</const>). At most <const>128</const> events per turn; if that is reached, all
           drones move for the rest of the turn without collisions, stopped at the walls, floor and ceiling. A drone on the
-          floor never gets a downward speed from a ring. Ties go to the first found:
+          floor that hits a ring bounces off it horizontally: the direction to the ring's nearest point is made
+          horizontal before the impact speed and the bounce are computed. Ties go to the first found:
           per drone in id order the floor, <var>x</var> walls, <var>y</var> walls, the ceiling, then pylons, rings,
           then drone pairs.</li>
         <!-- BEGIN level2 level3 level4 -->
