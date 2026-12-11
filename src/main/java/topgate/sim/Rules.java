@@ -13,7 +13,7 @@ public record Rules(int league, int maxPlayers, int collisions, int boosts, bool
     public static final double CLEAR_INSIDE = 0.2, RESTART_HEIGHT = 300, START_SPACING = 450, START_AHEAD = 800;
     public static final double CELL_PICK = 350, DRAFT_DRAG = 0.9725, DRAFT_LEN = 1500, DRAFT_W = 300;
     public static final double TRIM_X = 11250, TRIM_Y = 11250, TRIM_Z = 4350, TRIM_R = 450;
-    public static final String TRIM_TABLE = "bkU5H+23imZWAhzKq+ZaWTXz0auBYDMQsMTHpn5YGMvKqpAQbwD8xrKKeW9tufWYymxy";
+    public static final String TRIM_TABLE = "bkU5H+23imZWAhzKq+ZaWTXz0auBYDMQsMTHpn5YGMvKqpAQbwD8xrKKeW9tufWYymxyYNbdo5ZKeV2ggdZbXycf";
     public static final double RESTITUTION = 0.5, DRONE_RESTITUTION = 0.8;
     public static final double SILVER_FEATURE = 0.15, GOLD_FEATURE = 0.35, CORKSCREW_GAP = 1380, FEATURE_ROOM = 1500;
     public static final int PYLON_MIN_R = 250, PYLON_MAX_R = 400;
