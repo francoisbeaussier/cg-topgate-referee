@@ -76,6 +76,12 @@ public class FpvModule implements Module {
         java.util.Map<String, Object> m = new java.util.HashMap<>();
         m.put("d", out);
         m.put("c", game.cellTimer);
+        String[] msg = new String[game.drones.length];
+        for (int i = 0; i < msg.length; i++) {
+            String t = cmds == null || cmds[i] == null || cmds[i].message() == null ? "" : cmds[i].message();
+            msg[i] = t.length() > 40 ? t.substring(0, 40) : t;
+        }
+        m.put("m", msg);
         int[][] ev = new int[game.events.size()][];
         for (int k = 0; k < ev.length; k++) {
             double[] e = game.events.get(k);

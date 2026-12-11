@@ -4,6 +4,7 @@ public final class Drone {
     public static final int DESTROYED = 0, FLYING = 1, FINISHED = 2;
     public final int id;
     public Vec3 p, v, f, u, w = Vec3.ZERO;
+    public boolean out;
     public int mode, boosts, boostTimer, battery = Rules.BATTERY, cutout, state = FLYING;
     public int nextGate = 1, lap, gatesCleared, endTurn = -1, shield, ghost, item, cam = Rules.CAM_DEFAULT;
     public boolean motorsOff, draft, entered;

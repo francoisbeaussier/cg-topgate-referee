@@ -461,11 +461,13 @@
           collisions: a drone hits a ring when its centre comes within <const>200</const> + <const>40</const> of
           the ring's circle (radius R around the gate centre, in the gate's plane) while getting closer. The impact
           speed is its speed towards the nearest point of that circle; that part of the speed is reversed and
-          halved. The referee finds that instant by stepping along the path by (distance &minus; <const>240</const>)
-          / speed until within <const>0.000001</const> (at most <const>100</const> steps).</li>
+          halved. The referee finds that instant by stepping along the path by max(<const>1</const>, distance
+          &minus; <const>240</const>) / speed until within <const>0.000001</const> while getting closer (at most
+          <const>1000</const> steps).</li>
         <li>The move is resolved one event at a time: all drones advance to the earliest event, which is applied,
-          then the search starts again (at most <const>64</const> events per turn; if that is reached, all drones
-          move for the rest of the turn without collisions, stopped at the walls, floor and ceiling). A drone on the
+          then the search starts again. A drone involved in more than <const>20</const> events in one turn stops
+          (its speed becomes <const>0</const>). At most <const>128</const> events per turn; if that is reached, all
+          drones move for the rest of the turn without collisions, stopped at the walls, floor and ceiling. A drone on the
           floor never gets a downward speed from a ring. Ties go to the first found:
           per drone in id order the floor, <var>x</var> walls, <var>y</var> walls, the ceiling, then pylons, rings,
           then drone pairs.</li>

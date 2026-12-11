@@ -143,7 +143,7 @@ public final class Game {
         }
         if (flying == 0) return true;
         if (flying > 1 || drones.length < 2) return false;
-        for (Drone d : drones) if (d != last && d.gatesCleared >= last.gatesCleared) return false;
+        for (Drone d : drones) if (d != last && !d.out && d.gatesCleared >= last.gatesCleared) return false;
         return true;
     }
 
@@ -310,7 +310,8 @@ public final class Game {
     private void move(int[] cleared) {
         double t = 0;
         double R = Rules.RADIUS;
-        for (int guard = 0; t < 1 && guard < 64; guard++) {
+        int[] hits = new int[drones.length];
+        for (int guard = 0; t < 1 && guard < 128; guard++) {
             double best = 1 - t;
             int type = -1, a = -1, b = -1;
             for (Drone d : drones) {
@@ -383,6 +384,8 @@ public final class Game {
             else if (type == 6) ring(drones[a], b, t);
             else if (type == 7) back(drones[a], b, t);
             else wall(drones[a], type, t);
+            if (type == 4 && ++hits[b] > 20) drones[b].v = Vec3.ZERO;
+            if (++hits[a] > 20) drones[a].v = Vec3.ZERO;
         }
         if (t < 1) {
             capTurns++;
@@ -429,12 +432,12 @@ public final class Game {
         double lim = Rules.RADIUS + Rules.RING_TUBE, sp = v.len();
         if (p.sub(c).len() - sp * maxT > r + lim) return -1;
         double t = 0;
-        for (int it = 0; it < 100; it++) {
+        for (int it = 0; it < 1000; it++) {
             Vec3 q = p.add(v.mul(t));
             double f = ringDist(q, c, n, r) - lim;
-            if (f < 1e-6) return v.dot(q.sub(ringPoint(q, c, n, r))) < 0 ? t : -1;
             if (sp == 0) return -1;
-            t += f / sp;
+            if (f < 1e-6 && v.dot(q.sub(ringPoint(q, c, n, r))) < 0) return t;
+            t += Math.max(f, 1) / sp;
             if (t >= maxT) return -1;
         }
         return -1;
@@ -442,8 +445,8 @@ public final class Game {
 
     public static double backHit(Vec3 p, Vec3 v, Vec3 c, Vec3 n, double r) {
         double d0 = n.dot(p.sub(c)), vn = n.dot(v);
-        if (d0 < Rules.RADIUS || vn >= 0) return -1;
-        double t = (d0 - Rules.RADIUS) / -vn;
+        if (d0 < Rules.RADIUS - 0.02 || vn >= 0) return -1;
+        double t = Math.max(0, (d0 - Rules.RADIUS) / -vn);
         Vec3 rel = p.add(v.mul(t)).sub(c);
         return rel.sub(n.mul(n.dot(rel))).len() < r ? t : -1;
     }

@@ -280,9 +280,9 @@ export class FpvModule {
     if (!this.trail) this.trail = []
     const pos = this.last.d
     const prevT = this.trail.length ? this.trail[this.trail.length - 1] : null
-    if (!prevT || prevT.some((q, j) => q[0] !== pos[j][0] || q[1] !== pos[j][1] || q[2] !== pos[j][2])) this.trail.push(pos)
+    if (data || !prevT) this.trail.push(pos)
     const ti = this.trail.length - 1
-    return { d: this.last.d, c: this.last.c, n: frameInfo.number, ti, e: (data && data.e) || [], T: this.trail, G: this.g, R: this.rings, P: this.players }
+    return { d: this.last.d, c: this.last.c, m: this.last.m || [], n: frameInfo.number, ti, e: (data && data.e) || [], T: this.trail, G: this.g, R: this.rings, P: this.players }
   }
 
   updateScene (previousData, currentData, progress) {
@@ -983,7 +983,8 @@ export class FpvModule {
     const laps = this.g.laps
     const fx = ''
     const gates = this.rings.length
-    setT(vw.hud, this.players[i].name)
+    const say = (this.cur && this.cur.m && this.cur.m[i]) || ''
+    setT(vw.hud, say ? `${this.players[i].name}: ${say}` : this.players[i].name)
     setS(vw.hud, 'fill', color)
     setT(vw.lapT, `LAP ${Math.min(raw[11] + 1, laps)}/${laps}`)
     setT(vw.gateT, `GATE ${raw[10] === 0 ? gates : raw[10]}/${gates}`)
@@ -1339,7 +1340,7 @@ export class FpvModule {
       this.icon(gfx, type, px(cl[0]), py(cl[1]), 11 * unit, true, -1)
     })
     this.rings.forEach((r, gi) => {
-      const half = this.g.r[0] * 1.7
+      const half = this.g.r[0]
       if (Math.abs(r.n[2]) > 0.99) {
         const color = gi === next ? 0x5dff7a : gi === 0 ? 0xffd34d : 0x4de1ff
         gfx.lineStyle(gi === next ? 4.5 * unit : 3 * unit, color, gi === next ? 1 : 0.8)
